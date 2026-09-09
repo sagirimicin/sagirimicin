@@ -46,7 +46,7 @@ I like understanding *why* something broke—and leaving enough evidence and doc
 
 | Project | What you'll find |
 | :--- | :--- |
-| [**Portfolio website**](https://sagirimicin.github.io/) | My infrastructure and security work, presented through a Dracula-themed terminal interface. [View source](https://github.com/sagirimicin/sagirimicin.github.io). |
+| [**Portfolio website**](https://sagirimicin.github.io/) | My infrastructure and security work, presented through a Dracula-themed terminal interface. |
 | [**record-with-ffmpeg**](https://github.com/sagirimicin/record-with-ffmpeg) | A shell project for recording the Linux desktop with FFmpeg. |
 | [**kalkulator-php**](https://github.com/sagirimicin/kalkulator-php) | A PHP command-line calculator—one of my earlier CLI projects. |
 
