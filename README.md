@@ -25,7 +25,7 @@ sagiri@parrot:~$ whoami
 Jai Pratama
 
 sagiri@parrot:~$ cat profile.conf
-role="NOC L1 | PT. RackH Lintas Asia"
+role="NOC L1 | Private infrastructure provider"
 environment="Parrot OS + KDE Plasma"
 shell="Bash"
 focus="Linux infrastructure, defensive security, automation"
