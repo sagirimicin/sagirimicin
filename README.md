@@ -34,7 +34,7 @@ approach="Investigate. Verify. Document. Automate."
 
 ## What keeps me at the terminal
 
-I've spent around **six years working hands-on with Linux**, from VPS and web stacks to server troubleshooting and security investigations. Since June 2026, I've been working in **NOC L1 at PT. RackH Lintas Asia**, monitoring infrastructure and supporting first-line incident triage.
+I've spent around **six years working hands-on with Linux**, from VPS and web stacks to server troubleshooting and security investigations. Since June 2026, I've been working in **NOC L1 at Private infrastructure provider**, monitoring infrastructure and supporting first-line incident triage.
 
 - **Investigating Linux incidents:** inspecting logs, processes, network connections, suspicious files, cron jobs, and systemd persistence.
 - **Keeping services running:** troubleshooting hosting, WordPress, PHP, Nginx/Apache, DNS, TLS, and server availability.
