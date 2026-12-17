@@ -1,104 +1,98 @@
-<div align="center">
+<a href="https://sagirimicin.github.io/">
+  <img src="./jaios.svg" width="100%" alt="Jai Pratama · NOC Engineer L1 · Medan, Indonesia — Open my JaiOS desktop">
+</a>
 
-# Hey, I'm Jai 👋
-
-**Linux systems. Defensive security. Practical automation.**
-
-I investigate suspicious server behavior, troubleshoot infrastructure,<br>
-and turn repetitive terminal work into scripts.
-
-<p>
-  <img src="https://img.shields.io/badge/Linux-282a36?style=flat-square&amp;logo=linux&amp;logoColor=f1fa8c" alt="Linux">
-  <img src="https://img.shields.io/badge/Bash-282a36?style=flat-square&amp;logo=gnubash&amp;logoColor=50fa7b" alt="Bash">
-  <img src="https://img.shields.io/badge/Python-282a36?style=flat-square&amp;logo=python&amp;logoColor=8be9fd" alt="Python">
-  <img src="https://img.shields.io/badge/KDE_Plasma-282a36?style=flat-square&amp;logo=kde&amp;logoColor=bd93f9" alt="KDE Plasma">
+<p align="center">
+  <a href="https://sagirimicin.github.io/"><strong>Open JaiOS</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/sagirimicin?tab=repositories">Repositories</a> &nbsp;·&nbsp;
+  <a href="https://sagirimicin.github.io/#contact">Contact</a>
 </p>
 
-[Explore my portfolio](https://sagirimicin.github.io/) · [Browse my repositories](https://github.com/sagirimicin?tab=repositories) · [Get in touch](https://sagirimicin.github.io/#contact)
+## `~/profile` Hey, I'm Jai 👋
 
-</div>
+I've spent about **six years working with Linux**, from managing virtual private servers and troubleshooting web servers to investigating suspicious processes. Since June 2026, I've worked as a **NOC L1 engineer** at a private infrastructure provider.
 
----
+On shift, I monitor services and investigate alerts. When I escalate an incident, I want the next engineer to know what failed, what still works, and which test shows the difference.
 
 ```bash
-sagiri@parrot:~$ whoami
-Jai Pratama
-
-sagiri@parrot:~$ cat profile.conf
-role="NOC L1 | Private infrastructure provider"
-environment="Parrot OS + KDE Plasma"
+# sagiri@parrot:~$ cat profile.conf
+desktop="Parrot OS · KDE Plasma · Kitty"
 shell="Bash"
-focus="Linux infrastructure, defensive security, automation"
-approach="Investigate. Verify. Document. Automate."
+focus="Linux infrastructure · Defensive security · Automation"
 ```
 
-## What keeps me at the terminal
+## `~/work` From the incident log
 
-I've spent around **six years working hands-on with Linux**, from VPS and web stacks to server troubleshooting and security investigations. Since June 2026, I've been working in **NOC L1 at Private infrastructure provider**, monitoring infrastructure and supporting first-line incident triage.
-
-- **Investigating Linux incidents:** inspecting logs, processes, network connections, suspicious files, cron jobs, and systemd persistence.
-- **Keeping services running:** troubleshooting hosting, WordPress, PHP, Nginx/Apache, DNS, TLS, and server availability.
-- **Building practical tools:** writing Bash, Python, Go, and PHP scripts for collection, parsing, checks, and reporting.
-
-I like understanding *why* something broke—and leaving enough evidence and documentation for the next person to follow.
-
-## Things you can explore
-
-| Project | What you'll find |
-| :--- | :--- |
-| [**Portfolio website**](https://sagirimicin.github.io/) | My infrastructure and security work, presented through a Dracula-themed terminal interface. |
-| [**record-with-ffmpeg**](https://github.com/sagirimicin/record-with-ffmpeg) | A shell project for recording the Linux desktop with FFmpeg. |
-| [**kalkulator-php**](https://github.com/sagirimicin/kalkulator-php) | A PHP command-line calculator—one of my earlier CLI projects. |
-
-## Beyond the server: my Linux desktop
-
-My desktop is another place to experiment with automation. I've been customizing **KDE Plasma on Parrot OS**, connecting wallpaper palettes to the desktop and terminal, and refining how the whole setup behaves.
-
-- **Wallpaper-driven theming:** Matugen palettes, KDE colors, and CAVA gradients.
-- **Terminal customization:** Kitty, Fastfetch, CAVA, and tty-clock.
-- **Window workflow:** Krohnkite tiling and Konsave configuration snapshots.
-
-The fun part is making the appearance and daily workflow work together—and troubleshooting the small details along the way.
+**One hostname, two CDN edges.** An HTTPS request kept timing out. I used `curl` to test the same hostname against two CDN addresses. Both accepted a TCP connection. Only one served the page.
 
 <details>
-<summary><strong>🛠️ Open the toolbox</strong></summary>
+<summary><strong>Read the packet capture notes</strong></summary>
 
-<br>
+On the failing path, `tcpdump` showed the server acknowledging the TCP segment carrying the TLS ClientHello. No TLS reply arrived before the timeout.
 
-| Area | Tools & experience |
-| :--- | :--- |
-| Systems | Linux, Parrot OS, Debian-based systems, VPS, SSH, systemd, cron |
-| Automation | Bash, Python, Go, PHP, log parsing, CLI tools |
-| Web & hosting | Nginx, Apache, WordPress, cPanel, PHP, Node.js / Next.js environments |
-| Defensive security | Malware triage, log analysis, persistence investigation, vulnerability assessment, server hardening |
-| Network operations | Availability checks, DNS / TLS troubleshooting, Cacti / MRTG, incident escalation |
-| Desktop | KDE Plasma, Kitty, Matugen, Krohnkite, Konsave, Fastfetch, CAVA |
+| Check | Edge A | Edge B |
+| :--- | :--- | :--- |
+| TCP handshake | Completed | Completed |
+| TLS handshake | Timed out | Completed |
+| HTTPS response | None | Page served |
+
+I tried TLS 1.2 and a smaller TCP MSS. The timeout persisted. I documented both paths for L2, with the root cause still open.
 
 </details>
 
 <details>
-<summary><strong>🔎 A closer look at my security work</strong></summary>
+<summary><strong>How I investigate a Linux server</strong></summary>
 
-<br>
+I start with the process and its network connections. Then I check authentication logs, suspicious files, cron jobs, and systemd units to see what started it and whether it could return after a restart.
 
-My recent work includes Linux incident evidence collection, compromised-server triage, defensive analysis of GSocket / gs-netcat, and controlled web security validation.
+My security work includes triage on compromised servers, defensive analysis of GSocket and gs-netcat, and controlled web security testing. I document the evidence, containment options, and steps to verify recovery. I leave customer names and private infrastructure details out of public notes.
 
-I focus on connecting observations to useful next steps: what happened, what the evidence supports, what needs containment, and how to verify recovery. I've also worked on monitoring and reporting designs around Cacti / MRTG data.
+</details>
 
-Public summaries keep customer identities and sensitive infrastructure details private. You can read more on my [portfolio](https://sagirimicin.github.io/#case).
+## `~/projects` Things you can try
+
+| Project | What to try |
+| :--- | :--- |
+| [**JaiOS**](https://sagirimicin.github.io/#work) | Open **Proxmox monitoring lab** and toggle the VPN. Watch the public checks fail while local checks stay green. |
+| [**record-with-ffmpeg**](https://github.com/sagirimicin/record-with-ffmpeg) | Record a Linux desktop with a shell script and FFmpeg. |
+| [**kalkulator-php**](https://github.com/sagirimicin/kalkulator-php) | Run calculations in the terminal with one of my first PHP projects. |
+
+## `~/desktop` One wallpaper, one palette
+
+When I change my wallpaper, I use **Matugen** to carry its colors into KDE Plasma, Kitty, and the CAVA visualizer. I'm experimenting with a QML wallpaper picker to tie those steps together. Krohnkite handles window tiling, and I save configuration snapshots with Konsave.
+
+<details>
+<summary><strong>Open the toolbox</strong></summary>
+
+| Area | What I use |
+| :--- | :--- |
+| Linux & infrastructure | Parrot OS, Debian, VPS, Proxmox VE, LXC, SSH, systemd, cron |
+| Network operations | Cacti, MRTG, Uptime Kuma, DNS, TLS, curl, tcpdump |
+| Automation | Bash, Python, Go, PHP for log parsing, checks, and reporting |
+| Web & hosting | Nginx, Apache, WordPress, cPanel, PHP, Node.js, Next.js |
+| Defensive security | Log analysis, malware triage, persistence checks, vulnerability assessment, server hardening |
+| Desktop | KDE Plasma, Kitty, Matugen, Krohnkite, Konsave, Fastfetch, CAVA, tty-clock |
 
 </details>
 
 <details>
-<summary><strong>🏁 Community & competitions</strong></summary>
+<summary><strong>Community &amp; competitions</strong></summary>
 
-<br>
+I practice digital forensics with **TCP1P**. I've also participated in **Cyber Jawara** and **Health Hackathon BPJS 2022**.
 
-- Cyber Jawara participant
-- Health Hackathon BPJS 2022 participant
+</details>
+
+<details>
+<summary><code>sagiri@parrot:~$ cat</code></summary>
+
+🐈‍⬛ **I supervise the night shift.**
+
+Open the terminal in <a href="https://sagirimicin.github.io/">JaiOS</a> and type <code>cat</code>. You can pet me in the profile window, too.
 
 </details>
 
 ---
 
-**Working on Linux, defensive security, or automation too?** [Let's connect.](https://sagirimicin.github.io/#contact)
+<p align="center">
+  Working on Linux, defensive security, or automation? <a href="https://sagirimicin.github.io/#contact"><strong>Let's connect.</strong></a>
+</p>
